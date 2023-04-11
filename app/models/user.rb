@@ -22,4 +22,7 @@ class User < ApplicationRecord
   def student?
     type == 'Student'
   end
+
+  # Use Active Model has_secure_password for all users
+  has_secure_password
 end
