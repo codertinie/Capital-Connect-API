@@ -1,4 +1,13 @@
 class User < ApplicationRecord
+  # Validation for username, email, password, and password confirmation
+  validates :username, presence: true, uniqueness: { case_sensitive: false }, length: { minimum: 6, maximum: 30 }
+  validates :email, presence: true, uniqueness: { case_sensitive: false }, format: { with: URI::MailTo::EMAIL_REGEXP }
+  validates :password, presence: true, length: { minimum: 8 }, confirmation: true
+  
+  # Encrypt password before saving to database
+  has_secure_password
+  
+
   # Define the subclasses for each type of user
   class Admin < User; end
   class Instructor < User; end
@@ -23,6 +32,4 @@ class User < ApplicationRecord
     type == 'Student'
   end
 
-  # Use Active Model has_secure_password for all users
-  has_secure_password
 end
