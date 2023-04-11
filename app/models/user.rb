@@ -1,12 +1,25 @@
 class User < ApplicationRecord
-  self.inheritance_column = :_type_disabled # Disable the default STI column to use the "type" column instead
-  # Define the different user types as subclasses of the User class
-  class Admin < User
+  # Define the subclasses for each type of user
+  class Admin < User; end
+  class Instructor < User; end
+  class Student < User; end
+
+  # Define a constant array of valid user types
+  VALID_USER_TYPES = %w[Admin Instructor Student].freeze
+
+  # Validate that the user type is valid
+  validates :type, inclusion: { in: VALID_USER_TYPES }
+
+  # Custom attribute readers for each type of user
+  def admin?
+    type == 'Admin'
   end
 
-  class Instructor < User
+  def instructor?
+    type == 'Instructor'
   end
 
-  class Student < User
+  def student?
+    type == 'Student'
   end
 end
