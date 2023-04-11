@@ -9,7 +9,7 @@ class CreateUsers < ActiveRecord::Migration[6.1]
       t.string :phone_number
       t.string :image_url
       t.text :description
-      t.string :type
+      t.string :type # This column is used to store the user's type (admin, instructor, or student)
 
       t.timestamps
     end
