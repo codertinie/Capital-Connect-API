@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :flights_schedules
+  resources :bookings
   resources :users
   resources :students
   resources :instructors

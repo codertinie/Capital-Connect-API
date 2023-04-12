@@ -10,10 +10,29 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2023_04_11_171001) do
+ActiveRecord::Schema.define(version: 2023_04_12_214045) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "bookings", force: :cascade do |t|
+    t.integer "student_id"
+    t.date "date"
+    t.string "aircraft"
+    t.integer "instructor_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "flights_schedules", force: :cascade do |t|
+    t.integer "student_id"
+    t.date "date"
+    t.time "time"
+    t.string "aircraft"
+    t.integer "instructor_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "first_name"
