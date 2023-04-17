@@ -1,11 +1,20 @@
 class UsersController < ApplicationController
   def create
-    user = User.new(user_params)
-    if user.save
-      render json: { status: 'success', message: 'User created successfully.' }, status: :created
+    @user = User.create(user_params)
+
+    if @user.valid?
+      token = encode_token( {user_id: @user.id} )
+      render json: {user: @user, token:token}, status: :ok
     else
-      render json: { status: 'error', message: user.errors.full_messages.join(', ') }, status: :unprocessable_entity
+      render json: { error: "Invalid email or password"}, status: :unprocessable_entity
     end
+
+    # user = User.new(user_params)
+    # if user.save
+    #   render json: { status: 'success', message: 'User created successfully.' }, status: :created
+    # else
+    #   render json: { status: 'error', message: user.errors.full_messages.join(', ') }, status: :unprocessable_entity
+    # end
   end
 
   def index
