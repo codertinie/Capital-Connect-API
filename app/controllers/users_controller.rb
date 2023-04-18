@@ -1,4 +1,6 @@
 class UsersController < ApplicationController
+  skip_before_action :authorized, only: [:create]
+
   def create
     @user = User.create(user_params)
 
@@ -9,12 +11,6 @@ class UsersController < ApplicationController
       render json: { status: 'error', message: @user.errors.full_messages.join(', ') }, status: :unprocessable_entity
     end
 
-    # user = User.new(user_params)
-    # if user.save
-    #   render json: { status: 'success', message: 'User created successfully.' }, status: :created
-    # else
-    #   render json: { status: 'error', message: user.errors.full_messages.join(', ') }, status: :unprocessable_entity
-    # end
   end
 
   def login
