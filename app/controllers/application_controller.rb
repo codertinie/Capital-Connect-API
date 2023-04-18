@@ -1,29 +1,28 @@
 class ApplicationController < ActionController::API
   before_action :authorized
 
-
   def encode_token(payload)
-    JWT.encode(payload, 'secret')
+    # should store secret in env variable
+    JWT.encode(payload, 'my_s3cr3t')
   end
 
   def auth_header
-    #{ 'Authorization': 'Bearer <token>'}
+    # { Authorization: 'Bearer <token>' }
     request.headers['Authorization']
   end
 
-  def decode_token(token)
+  def decoded_token
     if auth_header
       token = auth_header.split(' ')[1]
-      # headers: { 'Authorization': 'Bearer <token>'}
+      # header: { 'Authorization': 'Bearer <token>' }
       begin
-        JWT.decode(token, 'secret', true, algorithm: 'HS256')
+        JWT.decode(token, 'my_s3cr3t', true, algorithm: 'HS256')
       rescue JWT::DecodeError
-        nil #instead of crashing our server we return nil and keep tracking along
+        nil
       end
     end
   end
 
-  # automatically obtaining the user whenever an authorization header is present:
   def current_user
     if decoded_token
       user_id = decoded_token[0]['user_id']
@@ -36,6 +35,6 @@ class ApplicationController < ActionController::API
   end
 
   def authorized
-    render json: { message: 'Please log in'}, status: :unauthorized unless logged_in?
+    render json: { message: 'Please log in' }, status: :unauthorized unless logged_in?
   end
 end
