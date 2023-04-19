@@ -13,6 +13,16 @@ class UsersController < ApplicationController
 
   end
 
+  def update
+    @user = User.find(params[:id])
+    if @user.update!(update_params)
+      render json: @user
+      { message: "Student updated successfully" }
+    else
+      render json: { status: "error", message: @user.errors.full_messages.join(", ") }, status: :unprocessable_entity
+    end
+  end
+
   def index
     render json: User.all
   end
@@ -28,6 +38,10 @@ class UsersController < ApplicationController
 
 
   private
+
+  def update_params
+    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username, :id)
+  end
 
   def user_params
     params.require(:user).permit(:username, :email, :password, :password_confirmation, :type)
