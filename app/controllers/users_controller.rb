@@ -1,10 +1,25 @@
 class UsersController < ApplicationController
+  skip_before_action :authorized, only: [:create]
+
   def create
-    user = User.new(user_params)
-    if user.save
-      render json: { status: 'success', message: 'User created successfully.' }, status: :created
+    @user = User.create(user_params)
+
+    if @user.valid?
+      token = encode_token( {user_id: @user.id} )
+      render json: {user: @user, token:token}, status: :ok
     else
-      render json: { status: 'error', message: user.errors.full_messages.join(', ') }, status: :unprocessable_entity
+      render json: { status: 'error', message: @user.errors.full_messages.join(', ') }, status: :unprocessable_entity
+    end
+
+  end
+
+  def update
+    @user = User.find(params[:id])
+    if @user.update!(update_params)
+      render json: @user
+      { message: "Student updated successfully" }
+    else
+      render json: { status: "error", message: @user.errors.full_messages.join(", ") }, status: :unprocessable_entity
     end
   end
 
@@ -23,6 +38,10 @@ class UsersController < ApplicationController
 
 
   private
+
+  def update_params
+    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username, :id)
+  end
 
   def user_params
     params.require(:user).permit(:username, :email, :password, :password_confirmation, :type)

@@ -29,7 +29,7 @@ class StudentsController < ApplicationController
   private
 
   def update_params
-    params.require(:student).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :password, :password_confirmation)
+    params.require(:student).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username)
   end
   
 end
