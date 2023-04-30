@@ -1,4 +1,5 @@
 class BookingsController < ApplicationController
+  skip_before_action :authorized
 
   def create
     booking = Booking.create!(booking_params)
@@ -25,7 +26,7 @@ class BookingsController < ApplicationController
   private
 
   def booking_params
-    require(:booking).permit(:student_id, :date, :aircraft, :instructor_id)
+    params.require(:booking).permit(:student_id, :date, :aircraft, :instructor_id)
   end
 
 end

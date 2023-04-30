@@ -32,4 +32,8 @@ class User < ApplicationRecord
     type == 'Student'
   end
 
+  #relationships
+
+  has_many :bookings
+
 end
