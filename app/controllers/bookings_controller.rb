@@ -1,4 +1,5 @@
 class BookingsController < ApplicationController
+  skip_before_action :authorized
 
   def create
     booking = Booking.create!(booking_params)
