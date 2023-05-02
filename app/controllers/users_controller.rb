@@ -40,7 +40,7 @@ class UsersController < ApplicationController
   private
 
   def update_params
-    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username, :id)
+    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username, :id, :id_number, :license)
   end
 
   def user_params
