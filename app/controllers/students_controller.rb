@@ -1,4 +1,5 @@
 class StudentsController < ApplicationController
+  skip_before_action :authorized, only: [:index, :show]
 
   def index
     render json: Student.all
