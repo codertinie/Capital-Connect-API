@@ -1,5 +1,5 @@
 class InstructorsController < ApplicationController
-  skip_before_action :authorized, only: [:index]
+  skip_before_action :authorized, only: [:index, :show]
   def index
     render json: Instructor.all
   end

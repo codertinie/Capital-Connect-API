@@ -1,4 +1,5 @@
 class FlightsSchedulesController < ApplicationController
+  skip_before_action :authorized
 
   def create 
     flight_schedule = FlightsSchedule.create!(flightSchedule_params)
@@ -34,6 +35,6 @@ class FlightsSchedulesController < ApplicationController
   private
 
   def flightSchedule_params
-    require(:flight_schedule).permit(:student_id, :aircraft, :date, :time, :instructor_id)
+    params.require(:flight_schedule).permit(:student_id, :aircraft, :date, :time, :instructor_id, :start_time, :stop_time, :destination, :duration)
   end
 end
