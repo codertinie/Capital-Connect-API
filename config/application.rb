@@ -1,5 +1,8 @@
 require_relative "boot"
 
+# load the environment variables from the .env file
+require 'dotenv/load'
+
 require "rails"
 # Pick the frameworks you want:
 require "active_model/railtie"
