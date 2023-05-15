@@ -15,10 +15,7 @@ class FlightsSchedulesController < ApplicationController
   end
 
   def index
-    flight_schedules = FlightSchedule.all
-  
-    render json: flight_schedules
-    methods: [:formatted_start_time, :formatted_stop_time]
+    render json: FlightsSchedule.all
   end
 
   def show
