@@ -45,15 +45,21 @@ class FlightsSchedulesController < ApplicationController
   def send_whatsapp_message(flight_schedule)
     # Set up the Twilio client
     client = Twilio::REST::Client.new(ENV['TWILIO_ACCOUNT_SID'], ENV['TWILIO_AUTH_TOKEN'])
-
+  
+    # Convert the time to a readable format
+    nairobi_timezone = 'Africa/Nairobi'
+    start_time = flight_schedule.start_time.in_time_zone(nairobi_timezone).strftime("%H:%M %p")
+    stop_time = flight_schedule.stop_time.in_time_zone(nairobi_timezone).strftime("%H:%M %p")
+  
     # Create a message to send to the student
-    message_body = "Hi #{flight_schedule.student.first_name}! Your flight schedule has been created for #{flight_schedule.date} at #{flight_schedule.start_time} to #{flight_schedule.stop_time}. Your destination is #{flight_schedule.destination}. Notify #{flight_schedule.instructor.first_name} #{flight_schedule.instructor.last_name} incase of cancellation!"
-
+    message_body = "Hi #{flight_schedule.student.first_name}! Your flight schedule has been created for #{flight_schedule.date.strftime("%B %d, %Y")} at #{start_time} to #{stop_time}. Your destination is #{flight_schedule.destination}. Notify #{flight_schedule.instructor.first_name} #{flight_schedule.instructor.last_name} in case of cancellation!"
+  
     # Send the message using the Twilio API
     message = client.messages.create(
       from: 'whatsapp:+14155238886',
-      to: "whatsapp:+254777318619",
+      to: "whatsapp:+254796318618",
       body: message_body
     )
   end
+  
 end
