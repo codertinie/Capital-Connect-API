@@ -1,5 +1,5 @@
 class UsersController < ApplicationController
-  skip_before_action :authorized, only: [:create]
+  skip_before_action :authorized
 
   def create
     @user = User.create(user_params)
@@ -17,7 +17,7 @@ class UsersController < ApplicationController
     @user = User.find(params[:id])
     if @user.update!(update_params)
       render json: @user
-      { message: "Student updated successfully" }
+      { message: "Student updated successfully", user: @user }
     else
       render json: { status: "error", message: @user.errors.full_messages.join(", ") }, status: :unprocessable_entity
     end
@@ -36,12 +36,21 @@ class UsersController < ApplicationController
     end
   end
 
+  def destroy
+    user = User.find_by(id: params[:id])
+    user.destroy
+    head :no_content
+  end
+
 
   private
 
   def update_params
-    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username, :id, :id_number, :license)
+    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :description, :email, :username, :id, :id_number, :license).tap do |whitelisted| 
+      whitelisted[:image_url] = params[:user][:image_url].tempfile if params[:user][:image_url]
+    end
   end
+  
 
   def user_params
     params.require(:user).permit(:username, :email, :password, :password_confirmation, :type)
