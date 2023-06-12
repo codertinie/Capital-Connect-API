@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :fleets
   resources :airports
   resources :flights_schedules
   resources :bookings
