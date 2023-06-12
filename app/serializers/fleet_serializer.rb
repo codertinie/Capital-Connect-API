@@ -1,3 +1,3 @@
 class FleetSerializer < ActiveModel::Serializer
-  attributes :id, :type, :registration
+  attributes :id, :model, :registration
 end
