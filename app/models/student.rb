@@ -3,4 +3,5 @@ class Student < User
 
   has_many :bookings,  dependent: :destroy
   has_many :instructors, through: :bookings
+  has_many :flights_schedules, dependent: :destroy
 end
