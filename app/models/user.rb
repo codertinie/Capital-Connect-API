@@ -34,6 +34,6 @@ class User < ApplicationRecord
 
   #relationships
 
-  has_many :bookings, dependent: :destroy
+  has_many :bookings
 
 end
