@@ -27,6 +27,12 @@ class FlightsSchedulesController < ApplicationController
     end
   end
 
+  def destroy
+    flight_schedule = User.find_by(id: params[:id])
+    flight_schedule.destroy
+    head :no_content
+  end
+
   def update
     flight_schedule = FlightsSchedule.find_by(id: params[:id])
     if flight_schedule
