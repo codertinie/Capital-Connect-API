@@ -46,7 +46,7 @@ class UsersController < ApplicationController
   private
 
   def update_params
-    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :description, :email, :username, :id, :id_number, :license, :blood_group).tap do |whitelisted| 
+    params.require(:user).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :description, :email, :username, :id, :id_number, :license).tap do |whitelisted| 
       whitelisted[:image_url] = params[:user][:image_url].tempfile if params[:user][:image_url]
     end
   end
