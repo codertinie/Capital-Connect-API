@@ -24,7 +24,11 @@ class StudentsController < ApplicationController
     end
   end
   
-  
+  def destroy
+    student = Student.find_by(id: params[:id])
+    student.destroy
+    head :no_content
+  end
   
 
   private
