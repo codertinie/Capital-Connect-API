@@ -42,6 +42,33 @@ class UsersController < ApplicationController
     head :no_content
   end
 
+  def update_password
+    user = current_user # Assuming you have a current_user method to get the authenticated user
+
+    # Verify the current password
+    if user&.valid_password?(params[:currentPassword])
+      # Check if the new password matches the confirmation
+      if params[:newPassword] == params[:confirmPassword]
+        user.password = params[:newPassword]
+
+        if user.save
+          # Password successfully updated
+          render json: { message: 'Password updated successfully' }
+        else
+          # Failed to update the password
+          render json: { error: 'Failed to update the password' }, status: :unprocessable_entity
+        end
+      else
+        # New password and confirmation do not match
+        render json: { error: 'New password and confirmation do not match' }, status: :unprocessable_entity
+      end
+    else
+      # Incorrect current password
+      render json: { error: 'Incorrect current password' }, status: :unprocessable_entity
+    end
+  end
+
+
 
   private
 
