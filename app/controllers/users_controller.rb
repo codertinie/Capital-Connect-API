@@ -43,7 +43,7 @@ class UsersController < ApplicationController
   end
 
   def update_password
-    user = current_user # Assuming you have a current_user method to get the authenticated user
+    user = User.find_by(email: params[:email]) 
 
     # Verify the current password
     if user&.authenticate(params[:currentPassword])
