@@ -46,7 +46,7 @@ class UsersController < ApplicationController
     user = current_user # Assuming you have a current_user method to get the authenticated user
 
     # Verify the current password
-    if user&.valid_password?(params[:currentPassword])
+    if user&.authenticate(params[:currentPassword])
       # Check if the new password matches the confirmation
       if params[:newPassword] == params[:confirmPassword]
         user.password = params[:newPassword]
