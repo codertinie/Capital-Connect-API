@@ -15,13 +15,20 @@ class UsersController < ApplicationController
 
   def update
     @user = User.find_by(id: params[:id])
+  
+    # Authenticate the password
+    unless @user.authenticate(params[:user][:password])
+      render json: { status: "error", message: "Incorrect password" }, status: :unprocessable_entity
+      return
+    end
+  
     if @user.update(update_params)
-      render json: @user
-      { message: "User updated successfully", user: @user }
+      render json: { message: "User updated successfully", user: @user }
     else
       render json: { status: "error", message: @user.errors.full_messages.join(", ") }, status: :unprocessable_entity
     end
   end
+  
 
   def index
     render json: User.all
