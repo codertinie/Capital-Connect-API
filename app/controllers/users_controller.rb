@@ -14,10 +14,10 @@ class UsersController < ApplicationController
   end
 
   def update
-    @user = User.find(params[:id])
-    if @user.update!(update_params)
+    @user = User.find_by(id: params[:id])
+    if @user.update(update_params)
       render json: @user
-      { message: "Student updated successfully", user: @user }
+      { message: "User updated successfully", user: @user }
     else
       render json: { status: "error", message: @user.errors.full_messages.join(", ") }, status: :unprocessable_entity
     end
@@ -37,8 +37,7 @@ class UsersController < ApplicationController
   end
 
   def destroy
-    user = User.find_by(id: params[:id])
-    user.destroy
+    User.find_by(id: params[:id])&.destroy
     head :no_content
   end
 
