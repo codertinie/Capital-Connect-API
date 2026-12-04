@@ -41,4 +41,5 @@ jobs:
         run: bundle exec rails db:schema:load
 
       - name: Verify Rails boots
-        run: bundle exec rails runner 'puts "Capital Connect API booted on Rails #{Rails.version} / Ruby #{RUBY_VERSION}"'
+        run: |
+          bundle exec rails runner 'puts "Capital Connect API booted on Rails #{Rails.version} / Ruby #{RUBY_VERSION}"'
