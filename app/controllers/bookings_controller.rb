@@ -1,11 +1,13 @@
 class BookingsController < ApplicationController
-
   def create
-    booking = Booking.create!(booking_params)
-    if booking
+    booking = Booking.new(booking_params)
+    if booking.save
       render json: booking, status: :created
     else
-      render json: { status: 'error', message: booking.errors.full_messages.join(', ') }, status: :unprocessable_entity
+      render json: {
+        status: "error",
+        message: booking.errors.full_messages.join(", ")
+      }, status: :unprocessable_entity
     end
   end
 
@@ -18,14 +20,13 @@ class BookingsController < ApplicationController
     if booking
       render json: booking
     else
-      render json: {error: "No Such booking fund"}, status: :not_found
+      render json: { error: "Booking Not Found" }, status: :not_found
     end
   end
 
   private
 
   def booking_params
-    require(:booking).permit(:student_id, :date, :aircraft, :instructor_id)
+    params.require(:booking).permit(:student_id, :date, :aircraft, :instructor_id)
   end
-
 end
