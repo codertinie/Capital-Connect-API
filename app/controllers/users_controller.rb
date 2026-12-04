@@ -42,6 +42,18 @@ class UsersController < ApplicationController
       return render json: { error: "Current password is incorrect." }, status: :unauthorized
     end
 
+    if new_password.blank? || confirmation.blank?
+      return render json: { error: "Enter and confirm your new password." }, status: :unprocessable_entity
+    end
+
+    unless new_password == confirmation
+      return render json: { error: "New password and confirmation do not match." }, status: :unprocessable_entity
+    end
+
+    if new_password.length < 8
+      return render json: { error: "New password must be at least 8 characters." }, status: :unprocessable_entity
+    end
+
     if user.update(password: new_password, password_confirmation: confirmation)
       render json: { message: "Password updated successfully." }
     else
