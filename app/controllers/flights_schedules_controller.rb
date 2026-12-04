@@ -40,9 +40,13 @@ class FlightsSchedulesController < ApplicationController
 
   private
 
+  # Accept both flat client payloads and nested Rails payloads.
   def flight_schedule_params
-    params.require(:flight_schedule).permit(
-      :student_id, :aircraft, :date, :time, :instructor_id
+    attributes = params.fetch(:flight_schedule, params).permit(
+      :student_id, :aircraft, :date, :time, :instructor_id,
+      :destination, :duration, :start_time, :stop_time
     )
+    attributes[:time] ||= attributes[:start_time]
+    attributes
   end
 end
