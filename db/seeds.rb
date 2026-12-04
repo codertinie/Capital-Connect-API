@@ -111,12 +111,12 @@ if ENV["SEED_DEMO_DATA"] == "true"
     {
       student: student_one, instructor: instructor_one, days: 1,
       aircraft: "5Y-CCA", destination: "Wilson Airport Training Circuit",
-      destinationtype: "Training", duration: "1 hour"
+      duration: "1 hour"
     },
     {
       student: student_two, instructor: instructor_two, days: 2,
       aircraft: "5Y-CCB", destination: "Naivasha Training Route",
-      destinationtype: "Training", duration: "2 hours"
+      duration: "2 hours"
     }
   ]
 
@@ -129,7 +129,6 @@ if ENV["SEED_DEMO_DATA"] == "true"
     )
     booking.assign_attributes(
       destination: item[:destination],
-      destinationtype: item[:destinationtype],
       duration: item[:duration]
     )
     booking.save!
