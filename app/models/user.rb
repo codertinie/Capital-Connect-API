@@ -1,4 +1,7 @@
 class User < ApplicationRecord
+  # The type column is a role field, not a Single Table Inheritance discriminator.
+  self.inheritance_column = :_type_disabled
+
   has_secure_password
 
   VALID_USER_TYPES = %w[Admin Instructor Student].freeze
@@ -16,15 +19,4 @@ class User < ApplicationRecord
   def student?
     type == "Student"
   end
-end
-
-# These top-level subclasses are required by Rails Single Table Inheritance.
-# The users.type column stores "Admin", "Instructor", or "Student".
-class Admin < User
-end
-
-class Instructor < User
-end
-
-class Student < User
 end
