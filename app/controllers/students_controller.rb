@@ -1,35 +1,37 @@
 class StudentsController < ApplicationController
-
   def index
-    render json: Student.all
+    render json: User.where(type: "Student")
   end
 
   def show
-    student = Student.find_by(id: params[:id])
+    student = User.find_by(id: params[:id], type: "Student")
     if student
       render json: student
     else
-      render json: {error: "Student Not Found"}, status: :not_found
+      render json: { error: "Student Not Found" }, status: :not_found
     end
   end
 
   def update
-    student = Student.find(params[:id])
-    if student.update(update_params)
+    student = User.find_by(id: params[:id], type: "Student")
+    if student && student.update(update_params)
       render json: student
-      { message: "Student updated successfully" }
+    elsif student
+      render json: {
+        status: "error",
+        message: student.errors.full_messages.join(", ")
+      }, status: :unprocessable_entity
     else
-      render json: { status: "error", message: student.errors.full_messages.join(", ") }, status: :unprocessable_entity
+      render json: { error: "Student Not Found" }, status: :not_found
     end
   end
-  
-  
-  
 
   private
 
   def update_params
-    params.require(:student).permit(:first_name, :last_name, :birthday, :gender, :phone_number, :image_url, :description, :email, :username)
+    params.require(:student).permit(
+      :first_name, :last_name, :birthday, :gender, :phone_number,
+      :image_url, :description, :email, :username
+    )
   end
-  
 end
