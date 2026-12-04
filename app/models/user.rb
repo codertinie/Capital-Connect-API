@@ -17,3 +17,14 @@ class User < ApplicationRecord
     type == "Student"
   end
 end
+
+# These top-level subclasses are required by Rails Single Table Inheritance.
+# The users.type column stores "Admin", "Instructor", or "Student".
+class Admin < User
+end
+
+class Instructor < User
+end
+
+class Student < User
+end
