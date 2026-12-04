@@ -13,8 +13,14 @@ class FlightsSchedulesController < ApplicationController
 
   def index
     schedules = FlightsSchedule.all
-    schedules = schedules.where(student_id: params[:student_id]) if params[:student_id].present?
-    schedules = schedules.where(instructor_id: params[:instructor_id]) if params[:instructor_id].present?
+    if current_user.student?
+      schedules = schedules.where(student_id: current_user.id)
+    elsif current_user.instructor?
+      schedules = schedules.where(instructor_id: current_user.id)
+    elsif params[:student_id].present? || params[:instructor_id].present?
+      schedules = schedules.where(student_id: params[:student_id]) if params[:student_id].present?
+      schedules = schedules.where(instructor_id: params[:instructor_id]) if params[:instructor_id].present?
+    end
     render json: schedules, include: related_users
   end
 
