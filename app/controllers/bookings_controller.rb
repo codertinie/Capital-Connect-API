@@ -13,8 +13,14 @@ class BookingsController < ApplicationController
 
   def index
     bookings = Booking.all
-    bookings = bookings.where(student_id: params[:student_id]) if params[:student_id].present?
-    bookings = bookings.where(instructor_id: params[:instructor_id]) if params[:instructor_id].present?
+    if current_user.student?
+      bookings = bookings.where(student_id: current_user.id)
+    elsif current_user.instructor?
+      bookings = bookings.where(instructor_id: current_user.id)
+    elsif params[:student_id].present? || params[:instructor_id].present?
+      bookings = bookings.where(student_id: params[:student_id]) if params[:student_id].present?
+      bookings = bookings.where(instructor_id: params[:instructor_id]) if params[:instructor_id].present?
+    end
     render json: bookings, include: related_users
   end
 
