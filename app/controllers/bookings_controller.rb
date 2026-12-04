@@ -26,7 +26,13 @@ class BookingsController < ApplicationController
 
   private
 
+  # Accept both the client's existing flat JSON and Rails-style nested JSON.
   def booking_params
-    params.require(:booking).permit(:student_id, :date, :aircraft, :instructor_id)
+    attributes = params.fetch(:booking, params).permit(
+      :student_id, :date, :aircraft, :instructor_id,
+      :destination, :destinationtype, :duration
+    )
+    attributes[:destination] ||= attributes.delete(:destinationtype)
+    attributes
   end
 end
