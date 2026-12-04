@@ -1,6 +1,8 @@
 class BookingsController < ApplicationController
   def create
-    booking = Booking.new(booking_params)
+    attributes = booking_params
+    attributes[:student_id] = current_user.id if current_user.student?
+    booking = Booking.new(attributes)
     if booking.save
       render json: booking, include: related_users, status: :created
     else
