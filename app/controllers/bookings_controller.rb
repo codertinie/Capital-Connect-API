@@ -2,7 +2,7 @@ class BookingsController < ApplicationController
   def create
     booking = Booking.new(booking_params)
     if booking.save
-      render json: booking, status: :created
+      render json: booking, include: related_users, status: :created
     else
       render json: {
         status: "error",
@@ -12,19 +12,29 @@ class BookingsController < ApplicationController
   end
 
   def index
-    render json: Booking.all
+    bookings = Booking.all
+    bookings = bookings.where(student_id: params[:student_id]) if params[:student_id].present?
+    bookings = bookings.where(instructor_id: params[:instructor_id]) if params[:instructor_id].present?
+    render json: bookings, include: related_users
   end
 
   def show
     booking = Booking.find_by(id: params[:id])
     if booking
-      render json: booking
+      render json: booking, include: related_users
     else
       render json: { error: "Booking Not Found" }, status: :not_found
     end
   end
 
   private
+
+  def related_users
+    {
+      student: { only: [:id, :first_name, :last_name] },
+      instructor: { only: [:id, :first_name, :last_name] }
+    }
+  end
 
   # Accept both the client's existing flat JSON and Rails-style nested JSON.
   def booking_params
