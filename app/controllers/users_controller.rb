@@ -32,6 +32,23 @@ class UsersController < ApplicationController
     end
   end
 
+  def update_password
+    user = current_user
+    current_password = params[:currentPassword] || params[:current_password]
+    new_password = params[:newPassword] || params[:password]
+    confirmation = params[:confirmPassword] || params[:password_confirmation]
+
+    unless user&.authenticate(current_password)
+      return render json: { error: "Current password is incorrect." }, status: :unauthorized
+    end
+
+    if user.update(password: new_password, password_confirmation: confirmation)
+      render json: { message: "Password updated successfully." }
+    else
+      render json: { error: user.errors.full_messages.join(", ") }, status: :unprocessable_entity
+    end
+  end
+
   def index
     render json: User.all
   end
@@ -51,7 +68,7 @@ class UsersController < ApplicationController
   def update_params
     params.require(:user).permit(
       :first_name, :last_name, :birthday, :gender, :phone_number,
-      :image_url, :description, :email, :username
+      :image_url, :description, :email, :username, :id_number, :license
     )
   end
 
